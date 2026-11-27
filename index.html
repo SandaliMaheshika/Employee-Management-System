@@ -116,28 +116,91 @@
 
             </section>
 
-            <!-- Workforce Growth Chart -->
-            <section class="chart-section">
+            <!-- Dashboard Widgets -->
+            <div class="dashboard-widgets">
 
-                <div class="section-heading">
+                <!-- Left Side - Workforce Growth -->
+                <section class="chart-section">
 
-                    <div>
-                        <h3>Workforce Growth</h3>
-                        <p>Employee growth throughout the year</p>
+                    <div class="section-heading">
+                        <div>
+                            <h3>Workforce Growth</h3>
+                            <p>New employees onboarded in the last eight months</p>
+                        </div>
+
+                        <span class="chart-label">2026 overview</span>
                     </div>
 
-                    <select id="chartFilter" class="form-select">
-                        <option value="2026">2026</option>
-                        <option value="2025">2025</option>
-                    </select>
+                    <div class="chart-container">
+                        <canvas id="employeeChart"></canvas>
+                    </div>
 
-                </div>
+                </section>
 
-                <div class="chart-container">
-                    <canvas id="employeeChart"></canvas>
-                </div>
 
-            </section>
+                <!-- Right Side - Teams at a Glance -->
+                <section class="teams-section">
+
+                    <div class="section-heading">
+                        <div>
+                            <h3>Teams at a Glance</h3>
+                            <p>Largest departments by headcount</p>
+                        </div>
+                    </div>
+
+                    <div class="team-item">
+                        <div class="team-info">
+                            <span>Engineering</span>
+                            <span>76</span>
+                        </div>
+                        <div class="team-progress">
+                            <div style="width: 100%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="team-item">
+                        <div class="team-info">
+                            <span>Operations</span>
+                            <span>54</span>
+                        </div>
+                        <div class="team-progress">
+                            <div style="width: 71%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="team-item">
+                        <div class="team-info">
+                            <span>Marketing</span>
+                            <span>39</span>
+                        </div>
+                        <div class="team-progress">
+                            <div style="width: 51%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="team-item">
+                        <div class="team-info">
+                            <span>Design</span>
+                            <span>28</span>
+                        </div>
+                        <div class="team-progress">
+                            <div style="width: 37%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="team-item">
+                        <div class="team-info">
+                            <span>Finance</span>
+                            <span>19</span>
+                        </div>
+                        <div class="team-progress">
+                            <div style="width: 25%;"></div>
+                        </div>
+                    </div>
+
+                </section>
+
+            </div>
 
 
             <!-- Recent Employees -->

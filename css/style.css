@@ -392,20 +392,83 @@ body.dark-mode {
 
 
 /* Workforce Growth Chart */
-.chart-section {
+.dashboard-widgets {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+/* Graph Card */
+.chart-section,
+.teams-section {
     background: #FFFFFF;
     padding: 20px;
     border-radius: 14px;
-    margin-bottom: 25px;
-    width: 55%;
     box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
 }
 
 .chart-container {
     position: relative;
     width: 100%;
-    height: 180px;
+    height: 190px;
     margin-top: 15px;
+}
+
+.chart-label {
+    background: #EFF6FF;
+    color: #2563EB;
+    padding: 8px 12px;
+    border-radius: 7px;
+    font-size: 12px;
+}
+
+/* Teams Card */
+
+.team-item {
+    margin-top: 22px;
+}
+
+.team-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+.team-progress {
+    width: 100%;
+    height: 7px;
+    background: #E2E8F0;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.team-progress div {
+    height: 100%;
+    background: #3B82F6;
+    border-radius: 10px;
+}
+
+/* Dark Mode */
+
+.dark-mode .chart-section,
+.dark-mode .teams-section {
+    background: #1E293B;
+    color: #F8FAFC;
+}
+
+.dark-mode .team-progress {
+    background: #334155;
+}
+
+/* Responsive */
+
+@media (max-width: 1000px) {
+    .dashboard-widgets {
+        grid-template-columns: 1fr;
+    }
 }
 
 .chart-section .form-select {
@@ -414,7 +477,7 @@ body.dark-mode {
 
 .dark-mode .chart-section {
     background: #1E293B;
-    color: #F8FAFC;
+    color: #223243;
 }
 
 .dark-mode .chart-section p {
