@@ -489,3 +489,105 @@ body.dark-mode {
     color: white;
     border-color: #475569;
 }
+
+
+
+
+
+/* Employee Details Page */
+
+.employee-details-card {
+    background: #FFFFFF;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.employee-profile {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #E2E8F0;
+    margin-bottom: 25px;
+}
+
+.employee-avatar {
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    background: #DBEAFE;
+    color: #2563EB;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.employee-profile h3 {
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.employee-profile p {
+    color: #64748B;
+    margin: 5px 0;
+}
+
+.employee-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.employee-info-item span {
+    display: block;
+    color: #64748B;
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+.employee-info-item h5 {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.employee-status {
+    display: inline-block;
+    padding: 6px 13px;
+    border-radius: 20px;
+    background: #DCFCE7;
+    color: #15803D;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Dark Mode */
+
+.dark-mode .employee-details-card {
+    background: #1E293B;
+    color: #F8FAFC;
+}
+
+.dark-mode .employee-profile {
+    border-color: #475569;
+}
+
+.dark-mode .employee-profile p,
+.dark-mode .employee-info-item span {
+    color: #CBD5E1;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+    .employee-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .employee-profile {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
