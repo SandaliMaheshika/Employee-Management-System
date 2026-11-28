@@ -603,3 +603,115 @@ body.dark-mode {
     text-decoration: underline;
 }
 
+/* All Tables - Dark Mode */
+
+body.dark-mode .table {
+    --bs-table-bg: #1E293B;
+    --bs-table-color: #F8FAFC;
+    --bs-table-border-color: #475569;
+    --bs-table-striped-bg: #334155;
+    --bs-table-hover-bg: #334155;
+    --bs-table-hover-color: #FFFFFF;
+
+    background-color: #1E293B !important;
+    color: #F8FAFC !important;
+}
+
+body.dark-mode .table thead th,
+body.dark-mode .table tbody td {
+    background-color: #1E293B !important;
+    color: #F8FAFC !important;
+    border-color: #475569 !important;
+    box-shadow: none !important;
+}
+
+body.dark-mode .table thead th {
+    color: #CBD5E1 !important;
+}
+
+body.dark-mode .table tbody tr:hover td {
+    background-color: #334155 !important;
+}
+
+body.dark-mode .table-responsive {
+    background-color: #1E293B !important;
+}
+
+/* ============================= */
+/* Employees Page - Dark Mode */
+/* ============================= */
+
+/* Statistics Cards */
+body.dark-mode .card {
+    background-color: #1E293B !important;
+    color: #F8FAFC !important;
+    border-color: #334155 !important;
+}
+
+/* Card Headings */
+body.dark-mode .card h3,
+body.dark-mode .card h5,
+body.dark-mode .card h6 {
+    color: #F8FAFC !important;
+}
+
+/* Page Heading */
+body.dark-mode .main-content h2 {
+    color: #F8FAFC;
+}
+
+body.dark-mode .main-content p {
+    color: #CBD5E1;
+}
+
+/* Search Input */
+body.dark-mode .form-control,
+body.dark-mode .form-select {
+    background-color: #334155;
+    color: #F8FAFC;
+    border-color: #475569;
+}
+
+/* Placeholder */
+body.dark-mode .form-control::placeholder {
+    color: #CBD5E1;
+}
+
+/* Dropdown Options */
+body.dark-mode .form-select option {
+    background-color: #1E293B;
+    color: #F8FAFC;
+}
+
+/* Employee Directory Section */
+body.dark-mode .table-responsive {
+    background-color: #1E293B !important;
+}
+
+/* Employee Table */
+body.dark-mode .table {
+    --bs-table-bg: #1E293B;
+    --bs-table-color: #F8FAFC;
+    --bs-table-border-color: #475569;
+    --bs-table-hover-bg: #334155;
+    --bs-table-hover-color: #FFFFFF;
+
+    background-color: #1E293B !important;
+    color: #F8FAFC !important;
+}
+
+body.dark-mode .table th {
+    background-color: #1E293B !important;
+    color: #CBD5E1 !important;
+}
+
+body.dark-mode .table td {
+    background-color: #1E293B !important;
+    color: #F8FAFC !important;
+    border-color: #475569 !important;
+    box-shadow: none !important;
+}
+
+body.dark-mode .table tbody tr:hover td {
+    background-color: #334155 !important;
+}

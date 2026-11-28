@@ -1,26 +1,4 @@
-// Dark Mode / Light Mode
-const themeToggle = document.querySelector("#themeToggle");
-const themeCheckbox = themeToggle.querySelector("input");
 
-const savedTheme = localStorage.getItem("theme");
-
-if (savedTheme === "dark") {
-    document.body.classList.add("dark-mode");
-    themeCheckbox.checked = true;
-}
-
-// Switch button click...
-themeCheckbox.addEventListener("change", function () {
-    if (themeCheckbox.checked) {
-        // Dark Mode
-        document.body.classList.add("dark-mode");
-        localStorage.setItem("theme", "dark");
-    } else {
-        // Light Mode
-        document.body.classList.remove("dark-mode");
-        localStorage.setItem("theme", "light");
-    }
-});
 
 // Employee Growth Chart
 
@@ -108,4 +86,81 @@ if (ctx) {
 
     });
 
+}
+
+// Load Recent Employees from API
+
+const API_URL = "https://api.freeprojectapi.com/api/EmployeeApp/GetEmployees";
+
+const recentEmployeesTable = document.getElementById("recentEmployeesTable");
+
+async function loadRecentEmployees() {
+
+    try {
+
+        const response = await fetch(API_URL);
+
+        if (!response.ok) {
+            throw new Error("Failed to load employees");
+        }
+
+        const employees = await response.json();
+
+        console.log("Dashboard Employees:", employees);
+
+        // Get latest 5 employees
+        const recentEmployees = employees.slice(-5).reverse();
+
+        recentEmployeesTable.innerHTML = "";
+
+        if (recentEmployees.length === 0) {
+
+            recentEmployeesTable.innerHTML = `
+                <tr>
+                    <td colspan="4" class="text-center">
+                        No employees found.
+                    </td>
+                </tr>
+            `;
+
+            return;
+        }
+
+        recentEmployees.forEach(function (employee) {
+
+            recentEmployeesTable.innerHTML += `
+                <tr>
+                    <td>
+                        <strong>${employee.fullName || "-"}</strong>
+                    </td>
+
+                    <td>${employee.employeeId || "-"}</td>
+
+                    <td>${employee.email || "-"}</td>
+
+                    <td>${employee.status || "Not provided"}</td>
+                </tr>
+            `;
+
+        });
+
+    } catch (error) {
+
+        console.error("Dashboard Error:", error);
+
+        recentEmployeesTable.innerHTML = `
+            <tr>
+                <td colspan="4" class="text-center text-danger">
+                    Unable to load employees.
+                </td>
+            </tr>
+        `;
+
+    }
+
+}
+
+// Call Function
+if (recentEmployeesTable) {
+    loadRecentEmployees();
 }
