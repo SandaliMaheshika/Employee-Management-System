@@ -387,7 +387,7 @@ body.dark-mode {
             width: 100%;
         }
     }
-    
+
 }
 
 
@@ -590,4 +590,15 @@ body.dark-mode {
         flex-direction: column;
         align-items: flex-start;
     }
+}
+
+.employee-link {
+    color: #2563EB;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.employee-link:hover {
+    color: #1D4ED8;
+    text-decoration: underline;
 }
