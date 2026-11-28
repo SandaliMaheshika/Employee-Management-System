@@ -1,125 +1,177 @@
-// Sample Employee Details
+::variant="standard" title="employee-list.js" id="62841"
+ // API Base URL
+const API_BASE_URL = "https://api.freeprojectapi.com/api/EmployeeApp";
 
-const employees = [
+// Department Names
+const departments = {
+    1: "Sales",
+    2: "Marketing"
+};
 
-    {
-        id: "EMP001",
-        name: "John Smith",
-        email: "john@gmail.com",
-        department: "Engineering",
-        designation: "Software Engineer",
-        joinedDate: "2026-08-12",
-        status: "Active"
-    },
+// Designation Names
+const designations = {
+    3: "Manager",
+    4: "Software Engineer",
+    5: "HR Officer",
+    6: "Accountant",
+    7: "Developer"
+};
 
-    {
-        id: "EMP002",
-        name: "Sarah Lee",
-        email: "sarah@gmail.com",
-        department: "Marketing",
-        designation: "Marketing Manager",
-        joinedDate: "2026-08-15",
-        status: "On Leave"
-    },
+// Store Employees
+let employees = [];
 
-    {
-        id: "EMP003",
-        name: "David Perera",
-        email: "david@gmail.com",
-        department: "Design",
-        designation: "UI/UX Designer",
-        joinedDate: "2026-08-20",
-        status: "Active"
+
+// Get Employees
+async function getEmployees() {
+
+    try {
+
+        const response = await fetch(`${API_BASE_URL}/GetEmployees`);
+
+        if (!response.ok) {
+            throw new Error("Failed to load employees");
+        }
+
+        const data = await response.json();
+
+        console.log("Employee Data:", data);
+
+        if (Array.isArray(data)) {
+            employees = data;
+        }
+        else if (Array.isArray(data.data)) {
+            employees = data.data;
+        }
+        else if (Array.isArray(data.result)) {
+            employees = data.result;
+        }
+        else if (Array.isArray(data.items)) {
+            employees = data.items;
+        }
+
+        displayEmployees(employees);
+
+    }
+    catch (error) {
+
+        console.error("Get Employees Error:", error);
+
+        document.getElementById("employeeTableBody").innerHTML =
+            `<tr><td colspan="7" class="text-center text-danger">
+                Failed to load employees
+            </td></tr>`;
+
     }
 
-];
+}
 
 
-// Get Employee ID from URL
+// Display Employees
+function displayEmployees(employeeList) {
 
-const urlParams = new URLSearchParams(window.location.search);
+    const tableBody = document.getElementById("employeeTableBody");
 
-const employeeId = urlParams.get("id");
+    tableBody.innerHTML = "";
+
+    document.getElementById("totalEmployees").textContent = employeeList.length;
+
+    document.getElementById("activeEmployees").textContent = "-";
+    document.getElementById("leaveEmployees").textContent = "-";
+
+    if (employeeList.length === 0) {
+
+        tableBody.innerHTML =
+            `<tr><td colspan="7" class="text-center">
+                No employees found
+            </td></tr>`;
+
+        return;
+    }
+
+    employeeList.forEach(employee => {
+
+        const row = document.createElement("tr");
+
+        const departmentName =
+            employee.departmentName || departments[employee.departmentId] || "Unknown";
+
+        const designationName =
+            employee.designationName || designations[employee.designationId] || "Unknown";
+
+        row.innerHTML = `
+            <td>${employee.fullName || ""}</td>
+            <td>${employee.employeeId || employee.id || ""}</td>
+            <td>${departmentName}</td>
+            <td>${designationName}</td>
+            <td>${employee.email || ""}</td>
+            <td>${employee.employeeType || "-"}</td>
+            <td>
+                <button class="btn btn-sm btn-primary"
+                    onclick="editEmployee(${employee.employeeId})">
+                    Edit
+                </button>
+
+                <button class="btn btn-sm btn-danger"
+                    onclick="deleteEmployee(${employee.employeeId})">
+                    Delete
+                </button>
+            </td>
+        `;
+
+        tableBody.appendChild(row);
+
+    });
+
+}
 
 
-// Find Selected Employee
+// Search Employees
+document.getElementById("searchEmployee").addEventListener("input", function () {
 
-const selectedEmployee = employees.find(function (employee) {
-    return employee.id === employeeId;
+    const searchValue = this.value.toLowerCase();
+
+    const filteredEmployees = employees.filter(employee =>
+        (employee.fullName || "").toLowerCase().includes(searchValue) ||
+        (employee.email || "").toLowerCase().includes(searchValue) ||
+        String(employee.employeeId || "").includes(searchValue)
+    );
+
+    displayEmployees(filteredEmployees);
+
 });
 
 
-// Display Employee Details
+// Department Filter
+document.getElementById("departmentFilter").addEventListener("change", function () {
 
-const employeeDetails = document.getElementById("employeeDetails");
+    const selectedDepartment = this.value;
 
-if (selectedEmployee) {
+    let filteredEmployees = employees;
 
-    employeeDetails.innerHTML = `
+    if (selectedDepartment !== "") {
 
-        <div class="employee-details-card">
+        filteredEmployees = employees.filter(employee =>
+            String(employee.departmentId) === selectedDepartment
+        );
 
-            <div class="employee-profile">
+    }
 
-                <div class="employee-avatar">
-                    ${selectedEmployee.name.charAt(0)}
-                </div>
+    displayEmployees(filteredEmployees);
 
-                <div>
-                    <h3>${selectedEmployee.name}</h3>
-                    <p>${selectedEmployee.designation}</p>
-                    <span class="employee-status">
-                        ${selectedEmployee.status}
-                    </span>
-                </div>
-
-            </div>
+});
 
 
-            <div class="employee-info-grid">
-
-                <div class="employee-info-item">
-                    <span>Employee ID</span>
-                    <h5>${selectedEmployee.id}</h5>
-                </div>
-
-                <div class="employee-info-item">
-                    <span>Email Address</span>
-                    <h5>${selectedEmployee.email}</h5>
-                </div>
-
-                <div class="employee-info-item">
-                    <span>Department</span>
-                    <h5>${selectedEmployee.department}</h5>
-                </div>
-
-                <div class="employee-info-item">
-                    <span>Designation</span>
-                    <h5>${selectedEmployee.designation}</h5>
-                </div>
-
-                <div class="employee-info-item">
-                    <span>Joining Date</span>
-                    <h5>${selectedEmployee.joinedDate}</h5>
-                </div>
-
-                <div class="employee-info-item">
-                    <span>Employment Status</span>
-                    <h5>${selectedEmployee.status}</h5>
-                </div>
-
-            </div>
-
-        </div>
-
-    `;
-
-} else {
-
-    employeeDetails.innerHTML = `
-        <p class="text-center text-danger">
-            Employee not found!
-        </p>
-    `;
-
+// Temporary Edit Function
+function editEmployee(id) {
+    alert("Edit Employee ID: " + id);
 }
+
+
+// Temporary Delete Function
+function deleteEmployee(id) {
+    alert("Delete Employee ID: " + id);
+}
+
+
+// Load Employees
+getEmployees();

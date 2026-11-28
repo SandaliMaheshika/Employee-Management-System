@@ -29,7 +29,7 @@ async function getEmployees() {
 
         employeeTableBody.innerHTML = `
             <tr>
-                <td colspan="7" class="text-center">
+                <td colspan="5" class="text-center">
                     Loading employees...
                 </td>
             </tr>
@@ -41,9 +41,11 @@ async function getEmployees() {
             throw new Error("Failed to load employees");
         }
 
+
         employees = await response.json();
 
         console.log("Employees:", employees);
+        console.log("First Employee:", employees[0]);
 
         displayEmployees(employees);
 
@@ -57,7 +59,7 @@ async function getEmployees() {
 
         employeeTableBody.innerHTML = `
             <tr>
-                <td colspan="7" class="text-center text-danger">
+                <td colspan="5" class="text-center text-danger">
                     Unable to load employees.
                 </td>
             </tr>
@@ -77,7 +79,7 @@ function displayEmployees(employeeList) {
 
         employeeTableBody.innerHTML = `
             <tr>
-                <td colspan="7" class="text-center">
+                <td colspan="5" class="text-center">
                     No employees found.
                 </td>
             </tr>
@@ -89,9 +91,22 @@ function displayEmployees(employeeList) {
 
     employeeList.forEach(function (employee) {
 
-        const department = employee.departmentName || employee.department || "-";
+        const departments = {
+            1: "Marcketing",
+            2: "Engineerig"
+        };
 
-        const designation = employee.designationName || employee.designation || "-";
+        const designations = {
+            3: "Manager",
+            4: "Software Engineer",
+            5: "HR Officer",
+            6: "Accountant",
+            7: "Developer"
+        };
+
+        const department = departments[employee.departmentId] || "-";
+
+        const designation = designations[employee.designationId] || "-";
 
         const status = employee.status || "Not provided";
 
@@ -106,15 +121,6 @@ function displayEmployees(employeeList) {
                 <td>
                     ${employee.employeeId || "-"}
                 </td>
-
-                <td>
-                    ${department}
-                </td>
-
-                <td>
-                    ${designation}
-                </td>
-
                 <td>
                     ${employee.email || "-"}
                 </td>
@@ -161,19 +167,18 @@ function updateEmployeeCount() {
 // Load Departments into Filter
 function loadDepartments() {
 
-    const departments = [...new Set(
+    departmentFilter.innerHTML = '<option value="">All Departments</option>';
 
-        employees.map(function (employee) {
-            return employee.departmentName || employee.department;
-        }).filter(Boolean)
+    const departments = {
+        1: "Marcketing",
+        2: "Engineerig"
+    };
 
-    )];
-
-    departments.forEach(function (department) {
+    Object.keys(departments).forEach(function (id) {
 
         departmentFilter.innerHTML += `
-            <option value="${department}">
-                ${department}
+            <option value="${id}">
+                ${departments[id]}
             </option>
         `;
 
@@ -198,8 +203,7 @@ function filterEmployees() {
 
         const email = (employee.email || "").toLowerCase();
 
-        const department = employee.departmentName || employee.department || "";
-
+        const department = String(employee.departmentId || "");
         const status = employee.status || "";
 
 
@@ -208,7 +212,6 @@ function filterEmployees() {
             (name.includes(searchValue) || email.includes(searchValue)) &&
 
             (departmentValue === "" || department === departmentValue) &&
-
             (statusValue === "" || status === statusValue)
 
         );
