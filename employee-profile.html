@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Employee Profile | EMS</title>
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+         <!-- Sidebar -->
+        <aside class="sidebar">
+            <h3 class="logo">EMS.</h3>
+            <p class="menu-title">MAIN MENU</p>
+
+            <ul class="sidebar-menu">
+
+                <li>
+                    <a href="index.html">
+                        <span>▦</span> Dashboard
+                    </a>
+                </li>
+
+                <li>
+                    <a href="employees.html">
+                        <span>♙</span> Employees
+                    </a>
+                </li>
+
+                <li>
+                    <a href="AddEmployee.html">
+                        <span>▤</span> Add Employee
+                    </a>
+                </li>
+
+                 <li class="active">
+                    <a href="employee-profile.html">
+                        <span>♟</span>Profile
+                    </a>
+                </li>
+
+            </ul>
+
+            <div class="sidebar-bottom">
+                <p>Employee Management System</p>
+                <small>Version 1.0.0</small>
+            </div>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <div class="container-fluid">
+
+                <!-- Page Header -->
+                <div class="profile-page-header">
+
+                    <div>
+                        <h2>Employee Profile</h2>
+                        <p>View and manage employee information</p>
+                    </div>
+
+                    <a href="employees.html" class="btn btn-outline-primary">
+                        ← Back to Employees
+                    </a>
+
+                </div>
+
+
+                <!-- Profile Header Card -->
+                <div class="profile-header-card">
+
+                    <div class="profile-avatar" id="profileAvatar">
+                        --
+                    </div>
+
+                    <div class="profile-header-info">
+
+                        <h3 id="profileName">Loading...</h3>
+
+                        <p id="profilePosition">Loading employee details...</p>
+
+                        <div class="profile-badges">
+
+                            <span class="profile-badge" id="profileDepartment">
+                                Department
+                            </span>
+
+                            <span class="profile-badge employee-id-badge" id="profileId">
+                                Employee ID
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Profile Information -->
+                <div class="row g-4 mt-2">
+
+                    <!-- Personal Information -->
+                    <div class="col-lg-6">
+
+                        <div class="profile-info-card">
+
+                            <div class="profile-card-heading">
+                                <div class="profile-icon">♙</div>
+
+                                <div>
+                                    <h5>Personal Information</h5>
+                                    <p>Employee personal details</p>
+                                </div>
+                            </div>
+
+                            <div class="profile-details">
+
+                                <div class="profile-detail-item">
+                                    <span>Full Name</span>
+                                    <strong id="detailName">-</strong>
+                                </div>
+
+                                <div class="profile-detail-item">
+                                    <span>Email Address</span>
+                                    <strong id="detailEmail">-</strong>
+                                </div>
+
+                                <div class="profile-detail-item">
+                                    <span>Phone Number</span>
+                                    <strong id="detailPhone">-</strong>
+                                </div>
+
+                                <div class="profile-detail-item">
+                                    <span>Gender</span>
+                                    <strong id="detailGender">-</strong>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Employment Details -->
+                    <div class="col-lg-6">
+
+                        <div class="profile-info-card">
+
+                            <div class="profile-card-heading">
+                                <div class="profile-icon">▤</div>
+
+                                <div>
+                                    <h5>Employment Details</h5>
+                                    <p>Employee job information</p>
+                                </div>
+                            </div>
+
+                            <div class="profile-details">
+
+                                <div class="profile-detail-item">
+                                    <span>Department</span>
+                                    <strong id="detailDepartment">-</strong>
+                                </div>
+
+                                <div class="profile-detail-item">
+                                    <span>Designation</span>
+                                    <strong id="detailDesignation">-</strong>
+                                </div>
+
+                                <div class="profile-detail-item">
+                                    <span>Employee Type</span>
+                                    <strong id="detailEmployeeType">-</strong>
+                                </div>
+
+                                <div class="profile-detail-item">
+                                    <span>Date of Joining</span>
+                                    <strong id="detailJoiningDate">-</strong>
+                                </div>
+
+                                <div class="profile-detail-item">
+                                    <span>Salary</span>
+                                    <strong id="detailSalary">-</strong>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <!-- JavaScript -->
+    <script src="js/theme.js"></script>
+    <script src="js/employee-profile.js"></script>
+
+   <script src="js/dashboard.js"></script>
+    <script src="js/employees.js"></script>
+</body>
+
+</html>

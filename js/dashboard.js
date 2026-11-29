@@ -130,8 +130,10 @@ async function loadRecentEmployees() {
 
             recentEmployeesTable.innerHTML += `
                 <tr>
-                    <td>
-                        <strong>${employee.fullName || "-"}</strong>
+                   <td>
+                        <a href="employee-profile.html?id=${employee.employeeId}" class="employee-link">
+                            <strong>${employee.fullName || "-"}</strong>
+                        </a>
                     </td>
 
                     <td>${employee.employeeId || "-"}</td>
