@@ -226,6 +226,7 @@ input:checked+.slider:before {
 .stat-icon {
     font-size: 25px;
     margin-bottom: 15px;
+     float: right;
 }
 
 .stat-card p {

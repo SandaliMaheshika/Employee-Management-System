@@ -5,7 +5,6 @@
 const ctx = document.getElementById("employeeChart");
 
 if (ctx) {
-
     const gradient = ctx.getContext("2d").createLinearGradient(0, 0, 0, 200);
 
     gradient.addColorStop(0, "rgba(54, 124, 236, 0.25)");
@@ -51,7 +50,6 @@ if (ctx) {
                 borderJoinStyle: "round"
 
             }]
-
         },
 
         options: {
@@ -79,13 +77,9 @@ if (ctx) {
                         display: false
                     }
                 }
-
             }
-
         }
-
     });
-
 }
 
 // Load Recent Employees from API

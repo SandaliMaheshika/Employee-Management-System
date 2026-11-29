@@ -121,6 +121,7 @@ function displayEmployees(employeeList) {
                 <td>
                     ${employee.employeeId || "-"}
                 </td>
+
                 <td>
                     ${employee.email || "-"}
                 </td>
@@ -136,11 +137,8 @@ function displayEmployees(employeeList) {
                 </td>
 
             </tr>
-
         `;
-
     });
-
 }
 
 
