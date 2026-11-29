@@ -30,6 +30,58 @@ async function createEmployee(employee) {
 }
 
 
+// Check if editing an employee
+const urlParams = new URLSearchParams(window.location.search);
+const employeeId = urlParams.get("id");
+
+
+// Load Employee Data for Editing
+async function loadEmployeeForEdit() {
+
+    if (!employeeId) {
+        return;
+    }
+
+    try {
+
+        const response = await fetch(`${API_BASE_URL}/${employeeId}`);
+
+        if (!response.ok) {
+            throw new Error("Failed to load employee");
+        }
+
+        const employee = await response.json();
+
+        console.log("Edit Employee Data:", employee);
+
+        // Fill Form
+        document.getElementById("fullName").value = employee.fullName || "";
+        document.getElementById("email").value = employee.email || "";
+        document.getElementById("phone").value = employee.phone || "";
+        document.getElementById("gender").value = employee.gender || "";
+
+        document.getElementById("dateOfJoining").value =
+            employee.dateOfJoining
+                ? employee.dateOfJoining.split("T")[0]
+                : "";
+
+        document.getElementById("departmentId").value = employee.departmentId;
+        document.getElementById("designationId").value = employee.designationId;
+        document.getElementById("employeeType").value = employee.employeeType || "";
+        document.getElementById("salary").value = employee.salary || "";
+
+    } catch (error) {
+
+        console.error("Edit Employee Error:", error);
+
+    }
+
+}
+
+
+// Load data
+loadEmployeeForEdit();
+
 // Save Employee Form
 const employeeForm = document.getElementById("employeeForm");
 

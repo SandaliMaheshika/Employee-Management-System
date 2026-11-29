@@ -27,6 +27,10 @@ async function loadEmployeeProfile() {
 
         console.log("Employee Profile:", employee);
 
+        // Edit Employee Button
+        document.getElementById("editEmployeeBtn").href =
+            `AddEmployee.html?id=${employee.employeeId}`;
+
 
         // Profile Header
         document.getElementById("profileName").textContent =
@@ -111,3 +115,4 @@ async function loadEmployeeProfile() {
 
 // Load Profile
 loadEmployeeProfile();
+

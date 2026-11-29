@@ -226,7 +226,7 @@ input:checked+.slider:before {
 .stat-icon {
     font-size: 25px;
     margin-bottom: 15px;
-     float: right;
+    float: right;
 }
 
 .stat-card p {
@@ -564,6 +564,11 @@ body.dark-mode {
     color: #15803D;
     font-size: 12px;
     font-weight: 600;
+}
+
+#editEmployeeBtn {
+    margin-left: auto;
+    flex-shrink: 0;
 }
 
 /* Dark Mode */
@@ -910,9 +915,16 @@ body.dark-mode .profile-detail-item {
         flex-direction: column;
     }
 
-    .profile-header-card {
-        align-items: flex-start;
-        flex-direction: column;
+    @media (max-width: 768px) {
+        .profile-header-card {
+            align-items: flex-start;
+            flex-direction: row;
+            flex-wrap: wrap;
+        }
+
+        #editEmployeeBtn {
+            margin-left: auto;
+        }
     }
 
     .profile-detail-item {
@@ -926,4 +938,3 @@ body.dark-mode .profile-detail-item {
     }
 
 }
-

@@ -130,10 +130,10 @@ function displayEmployees(employeeList) {
                     ${status}
                 </td>
 
-                <td>
-                    <button class="btn btn-sm btn-primary" disabled>
+               <td>
+                    <a href="employee-profile.html?id=${employee.employeeId}" class="btn btn-sm btn-primary">
                         View
-                    </button>
+                    </a>
                 </td>
 
             </tr>
